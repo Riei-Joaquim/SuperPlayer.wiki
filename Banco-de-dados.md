@@ -1,0 +1,149 @@
+## Tabelas Criadas Para a Aplicação
+
+### User:
+```js
+{
+    name:{
+        type:String,
+        required:true,
+    },
+    email:{
+        type:String,
+        unique:true,
+        required:true,
+    },
+    password:{
+        type:String,
+        required:true,
+        select:false,
+    },
+    passwordResetToken:{
+        type:String,
+        select:false,
+    },
+    passwordResetExpires:{
+        type:Date,
+        select:false,
+    },
+    profileImage:{
+        type:String,
+    },
+    trainer:{
+        type:Boolean,
+        required:true,
+    },
+    createdAt:{
+        type:Date,
+        default:Date.now,
+    },
+}
+```
+### Comment:
+```js
+{
+    id_comment:{
+        type:String,
+        unique:true,
+        required:true,
+    },
+    name:{
+        type:String,
+        required:true,
+    },
+    assignedTo:{
+        type:String,
+        required:true,
+    },
+    email:{
+        type:String,
+        required:true,
+    },
+    message:{
+        type:String,
+        required:true,
+    },
+    createdAt:{
+        type:Date,
+        default:Date.now,
+    },
+}
+```
+### Interested:
+``` js
+{
+    name:{
+        type:String,
+        required:true,
+    },
+    email:{
+        type:String,
+        unique:true,
+        required:true,
+    },
+    assignedTo:{
+        type:String,
+        required:true,
+    },
+    observations:{
+        type:String,
+        required:true,
+    },
+    createdAt:{
+        type:Date,
+        default:Date.now,
+    },
+}
+```
+### TrainerProfile:
+``` js
+{
+    user:{
+        type:String,
+        required:true,
+    },
+    name:{
+        type:String,
+        required:true,
+    },
+    email:{
+        type:String,
+        unique:true,
+        required:true,
+    },
+    profileImage:{
+        type:String,
+    },
+    role:{
+        type:String,
+        required:true,
+    },
+    about:{
+        type:String,
+        required:true,
+    },
+    teaching:{
+        type:String,
+        required:true,
+    },
+    cash:{
+        type:String,
+        required:true,
+    },
+    for_players:{
+        type:String,
+        required:true,
+    },
+    trainer_mod:{
+        type:String,
+        required:true,
+    },
+    desccription:{
+        type:String,
+        required:false,
+    },
+    editedAt:{
+        type:Date,
+        default:Date.now,
+    },
+}
+```
