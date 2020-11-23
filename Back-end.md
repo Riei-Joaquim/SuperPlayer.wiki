@@ -13,7 +13,7 @@ O front-end deve enviar através de um comando POST na Rota ```/register```, o s
 	"trainer":"profileType"
 }
 ```
-- Com essas informações a API verifica se já existe um usuário com esse e-mail e caso não haja, criará o usuário na sua base dados e se tudo der certo ela retornará o seguinte objeto.
+- Com essas informações a API verifica se já existe um usuário com esse e-mail e caso não haja, criará este usuário na sua base dados e se tudo der certo ela retornará o seguinte objeto.
 ```json
 {
   "user": {
@@ -68,10 +68,10 @@ Com essa informação a API buscará em sua base dados se o usuário existe e se
 	"password":"newUserPassword"
 }
 ```
-Com essa informação a API buscará em sua base dados se o usuário existe, se o token é valido e se não está expirado, se tudo der certo ela atualiza o banco de dados com a nova senha.
+Com essas informações a API buscará em sua base dados se o usuário existe, se o token é valido e se não está expirado, se tudo der certo ela atualiza o banco de dados com a nova senha.
 ### Deleção de Conta:
 O front-end deve enviar um comando DELETE com o header token contendo um JWT_authenticate_token válido na Rota ```/register```.
-- Com essa informações a API buscará em sua base dados se o usuário existe e deleta ele da base de dados, caso ele seja um trainer seu perfil também é deletado do banco de dados e se tudo der certo ela retornará o seguinte objeto.
+- Com as informações da seção a API buscará em sua base dados se o usuário existe e deleta ele da base de dados, caso ele seja um trainer seu perfil também é deletado do banco de dados e se tudo der certo ela retornará o seguinte objeto.
 ```json
 {
   "status": "OK"
@@ -146,7 +146,7 @@ O front-end deve enviar um comando POST com o header token contendo um JWT_authe
   "observations":"UserObsInRequest"
 }
 ```
-- Com essas informações a API buscará em sua base dados as informações do usuário e verifica se ele não tem requisições pendentes, caso tudo der certo a requisição é postada para o trainer e o seguinte objeto é retornado.
+- Com essas informaçõesCom e as da seção a API buscará em sua base dados as informações do usuário e verifica se ele não tem requisições pendentes, caso tudo der certo a requisição é postada para o trainer e o seguinte objeto é retornado.
 ```json
 {
   "_id": "Object_ID",
@@ -165,7 +165,7 @@ O front-end deve enviar um comando POST com o header token contendo um JWT_authe
   "message":"UserComment"
 }
 ```
-- Com essas informações a API buscará em sua base dados as informações do usuário atribuirá um token a esse comentário, caso tudo der certo o comentário é postada para no perfil do trainer e o seguinte objeto é retornado.
+- Com essas informações e as da seção a API buscará em sua base dados as informações do usuário atribuirá um token a esse comentário, caso tudo der certo o comentário é postada para no perfil do trainer e o seguinte objeto é retornado.
 ```json
 {
 "comment":{
@@ -193,7 +193,7 @@ O front-end deve enviar um comando POST com o header token contendo um JWT_authe
   "desccription": "trainerInformation_description",
 }
 ```
-- Com essas informações a API buscará em sua base dados as informações do usuário verificará se ele já não é trainer, atualiza o perfil e cria o perfil trainer na base de dados e o seguinte objeto é retornado.
+- Com essas informações e as da seção a API buscará em sua base dados as informações do usuário verificará se ele já não é trainer, atualiza o perfil e cria o perfil trainer na base de dados e o seguinte objeto é retornado.
 ```json
 {
   "tProfile": {
@@ -226,7 +226,7 @@ O front-end deve enviar um comando POST com o header token contendo um JWT_authe
   "desccription": "newTrainerInformation_description",
 }
 ```
-- Com essas informações a API buscará em sua base dados as informações do usuário verificará se ele é trainer, busca informações do seu perfil Trainer e o atualiza na base de dados e o seguinte objeto é retornado.
+- Com essas informações e as da seção a API buscará em sua base dados as informações do usuário verificará se ele é trainer, busca informações do seu perfil Trainer e o atualiza na base de dados e o seguinte objeto é retornado.
 ```json
 {
   "tProfile": {
