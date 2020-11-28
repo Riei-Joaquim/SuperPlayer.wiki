@@ -19,13 +19,15 @@
 
 |Atributo | presença nos parâmetros de criação |descrição| valor Padrão| Flags|
 |--------|----------|---------|-------------|------|
-|name | Obrigatória| Nome do usuário que escreveu a avaliação| - | - |
-|email| Obrigatória| Email do usuário que escreveu a avaliação| - | - |
+|name | *Opcional| Nome do usuário que escreveu a avaliação| - | - |
+|email| *Opcional| Email do usuário que escreveu a avaliação| - | - |
 |id_comment| Obrigatória| identificador único do comentário | - | Unique/Primary key |
 |ranking| Obrigatória| Nota entre 0 e 5 atribuída pelo usuário| - | - |
 |message| Obrigatória| comentário de experiência do usuário com o treinador | - | - |
 |assignedTo| Obrigatória| ```userId``` do treinador que o comentário é atribuído | -| -|
 |createdAt| Opcional| Marcação de tempo de quando a tupla foi inserida na tabela| Timestamp da criação| - |
+
+*Opcional: Antes da inserção é feita uma busca na tabela de usuários e os dados obtidos são usados para preencher essa tabela. 
 
 ### Interested:
 
@@ -42,67 +44,17 @@
 ### TrainerProfile:
 |Atributo | presença nos parâmetros de criação |descrição| valor Padrão| Flags|
 |--------|----------|---------|-------------|------|
-|user| Obrigatória| Email do usuário que está interessado | - | - |
-|name | Obrigatória| Nome do usuário que está interessado | - | - |
-|email| Obrigatória| Email do usuário que está interessado | - | - |
-|profileImage| opcional| stringBit codificada da imagem de perfil do usuário| imagem de um joystick com fundo roxo | - |
-|role| Obrigatória| identificador único do comentário | - | Unique/Primary key |
-|about| Obrigatória| Define o status do andamento da requisição| - | - |
-|teaching| Opcional| Observações do usuário para melhor entendimento e correspondência do treinador | - | - |
-|cash| Obrigatória| ```userId``` do treinador que o usuário está requisitando | -| -|
-|cash| Obrigatória| ```userId``` do treinador que o usuário está requisitando | -| -|
-|cash| Obrigatória| ```userId``` do treinador que o usuário está requisitando | -| -|
-|createdAt| Opcional| Marcação de tempo de quando a tupla foi inserida na tabela| Timestamp da criação| - |
+|user| Obrigatória|  ```userId``` do treinador | - | - |
+|name | *opcional| Nome do usuário presente na tabela user relacionada | - | - |
+|email| *opcional| Email do usuário presente na tabela user relacionada | - |Unique/Primary key|
+|profileImage| *opcional| stringBit codificada da imagem de perfil presente na tabela user relacionada| - | - |
+|role| Obrigatória| descrição de função como treinador | - | - |
+|about| Obrigatória| descrição de sua atuação como jogador| - | - |
+|teaching| Obrigatória| assuntos de interesse em ensinar | - | - |
+|classTitle| Obrigatória| resumo de seu perfil | -| -|
+|forPlayers| Obrigatória| tipos de jogadores desejados para serem treinados | -| -|
+|trainerMod| Obrigatória| como são organizadas as aulas| -| -|
+|description| Obrigatória| descrição adicional de seu perfil, conquistas e interesses como jogador| -| -|
+|editedAt| Opcional| Marcação de tempo de quando a tupla foi inserida na tabela| Timestamp da ultima edição | - |
 
-``` js
-{
-    user:{
-        type:String,
-        required:true,
-    },
-    name:{
-        type:String,
-        required:true,
-    },
-    email:{
-        type:String,
-        unique:true,
-        required:true,
-    },
-    profileImage:{
-        type:String,
-    },
-    role:{
-        type:String,
-        required:true,
-    },
-    about:{
-        type:String,
-        required:true,
-    },
-    teaching:{
-        type:String,
-        required:true,
-    },
-    cash:{
-        type:String,
-        required:true,
-    },
-    for_players:{
-        type:String,
-        required:true,
-    },
-    trainer_mod:{
-        type:String,
-        required:true,
-    },
-    desccription:{
-        type:String,
-        required:false,
-    },
-    editedAt:{
-        type:Date,
-        default:Date.now,
-    },
-}
-```
+*Opcional: Antes da inserção é feita uma busca na tabela de usuários e os dados obtidos são usados para preencher essa tabela. 
